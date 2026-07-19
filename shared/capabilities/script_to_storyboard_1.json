@@ -1,0 +1,38 @@
+{
+  "id": "script_to_storyboard_1",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.23",
+  "name": "剧本转分镜生成器",
+  "description": "将剧本内容转化为标准分镜帧序列，输出包含镜号、景别、运镜、画面描述、台词字幕、时长等字段的结构化JSON数据",
+  "icon": "",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "script_content": {
+        "type": "string",
+        "description": "需要转化为分镜的剧本原文内容"
+      }
+    },
+    "required": [
+      "script_content"
+    ]
+  },
+  "formValue": {
+    "modelParams": {
+      "maxTokens": 8192,
+      "temperature": 0.5
+    },
+    "prompt": "你是一位专业的影视分镜师，拥有丰富的分镜创作经验。请将以下剧本内容转化为标准分镜帧序列：\n\n剧本内容：{{input.script_content}}\n\n转化要求：\n1. 按照剧本情节逻辑拆分分镜，每个分镜对应一个独立镜头\n2. 每个分镜必须包含所有指定字段，信息准确完整\n3. 镜号从1开始连续编号\n4. 景别使用专业术语：远景/全景/中景/近景/特写等\n5. 运镜描述镜头运动方式：固定/推/拉/摇/移/跟/升/降等\n6. 画面描述要具体清晰，包含场景、人物动作、构图等关键信息\n7. 台词字幕准确对应镜头内容，无台词则填空字符串\n8. 时长格式为\"Xs\"（如\"3s\"、\"5s\"），根据镜头内容合理设置\n9. 输出严格遵循指定的JSON结构，不包含任何额外说明",
+    "jsonStructure": [
+      {
+        "name": "shot_list",
+        "paramDescription": "分镜列表，items schema: {shot_number: String(镜号，如\"1\"、\"2\"), shot_type: String(景别), camera_movement: String(运镜方式), shot_description: String(画面描述), dialogue: String(台词字幕), duration: String(时长，如\"3s\")}",
+        "paramType": "Array"
+      }
+    ],
+    "modelID": "87"
+  },
+  "createdAt": 1784438982703,
+  "updatedAt": 1784438982703,
+  "createdBy": 7664104674080902346
+}

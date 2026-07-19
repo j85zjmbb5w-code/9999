@@ -1,0 +1,44 @@
+{
+  "id": "novel_to_short_drama_script_generator_1",
+  "pluginKey": "@official-plugins/ai-text-generate",
+  "pluginVersion": "1.0.17",
+  "name": "小说转短剧剧本生成器",
+  "description": "将小说内容转化为标准短剧剧本，包含场景、人物、台词、旁白、情绪、时长等字段，支持甜宠/爽文/悬疑/古风等多种风格，流式输出。",
+  "icon": "",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "novel_content": {
+        "type": "string",
+        "description": "需要转化为剧本的小说原文内容"
+      },
+      "script_style": {
+        "type": "string",
+        "description": "剧本风格，可选值：甜宠、爽文、悬疑、古风等"
+      },
+      "episode_duration": {
+        "type": "string",
+        "description": "单集期望时长，如1分钟、2分钟等"
+      },
+      "additional_requirements": {
+        "type": "string",
+        "description": "其他自定义生成要求（可选）"
+      }
+    },
+    "required": [
+      "novel_content",
+      "script_style"
+    ]
+  },
+  "formValue": {
+    "prompt": "你是一位专业的短剧编剧，拥有丰富的剧本创作经验，擅长将各类小说内容改编为符合当下市场需求的高质量短剧剧本。\n\n请将以下小说内容改编为标准短剧剧本：\n小说内容：{{input.novel_content}}\n\n剧本风格：{{input.script_style}}\n单集期望时长：{{input.episode_duration}}\n\n改编要求：\n1. 剧本结构：\n   - 每集开头明确标注集数、场景编号、场景名称、场景描述、预计时长\n   - 出场人物需标注姓名、身份、外形特征、核心性格\n   - 内容包含：人物台词、动作提示、情绪标注、旁白说明\n\n2. 内容适配：\n   - 保留原作核心剧情和人物设定，强化戏剧冲突和节奏\n   - 每集设置1-2个核心看点或反转点，结尾预留悬念引导观众继续观看\n   - 台词口语化、符合人物身份和性格，避免书面化表达\n   - 甜宠风格：突出甜蜜互动、情感拉扯、高甜名场面\n   - 爽文风格：强化主角逆袭、打脸情节，节奏紧凑，爽点密集\n   - 悬疑风格：注重氛围营造、伏笔铺设、悬念递进\n   - 古风风格：符合时代背景设定，语言风格贴合古代语境\n\n3. 格式规范：\n   - 场景：【场景X】[室内/室外] [地点] [时间/天气]\n   - 时长：预计：X分X秒\n   - 人物：△ 人物姓名（情绪/动作）：台词内容\n   - 旁白：◆ 旁白：旁白内容\n   - 动作/场景描述：（描述内容）\n\n4. 其他要求：\n{{input.additional_requirements}}\n\n请按照上述要求直接输出剧本内容，无需额外解释。",
+    "modelID": "87",
+    "modelParams": {
+      "temperature": 0.5,
+      "maxTokens": 8192
+    }
+  },
+  "createdAt": 1784438986095,
+  "updatedAt": 1784438986095,
+  "createdBy": 7664104674080902346
+}

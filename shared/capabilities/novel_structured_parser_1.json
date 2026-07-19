@@ -1,0 +1,53 @@
+{
+  "id": "novel_structured_parser_1",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.23",
+  "name": "小说结构化解析插件",
+  "description": "将小说文本解析为章节、人物、剧情、大纲的结构化JSON数据，用于短剧创作流程的第一步输入处理",
+  "icon": "",
+  "paramsSchema": {
+    "properties": {
+      "novel_content": {
+        "type": "string",
+        "description": "待解析的小说完整文本内容"
+      }
+    },
+    "required": [
+      "novel_content"
+    ],
+    "type": "object"
+  },
+  "formValue": {
+    "jsonStructure": [
+      {
+        "name": "chapters",
+        "paramDescription": "章节列表，items schema: {chapter_number: string(章节序号), title: string(章节标题), summary: string(章节核心内容摘要)}",
+        "paramType": "Array"
+      },
+      {
+        "name": "characters",
+        "paramDescription": "人物列表，items schema: {name: string(人物姓名), identity: string(人物身份), personality: string(性格特点), key_relations: string(关键剧情关联)}",
+        "paramType": "Array"
+      },
+      {
+        "name": "plot",
+        "paramDescription": "剧情信息，schema: {core_context: string(核心剧情脉络), key_events: string(关键事件列表), turning_points: string(剧情转折点), conflicts: string(核心冲突点)}",
+        "paramType": "Object"
+      },
+      {
+        "name": "outline",
+        "paramDescription": "故事大纲，schema: {story_framework: string(整体故事框架), core_theme: string(核心主题), background: string(故事背景), ending_trend: string(结局走向)}",
+        "paramType": "Object"
+      }
+    ],
+    "modelID": "87",
+    "modelParams": {
+      "temperature": 0.5,
+      "maxTokens": 8192
+    },
+    "prompt": "你是一位专业的文学内容解析专家，擅长从小说文本中提取核心信息并整理为结构化数据。请对以下小说文本进行深度解析，提取章节、人物、剧情、大纲相关信息：\n小说内容：{{input.novel_content}}\n\n解析要求：\n1. 章节信息：提取所有章节的标题、章节序号、核心内容摘要\n2. 人物信息：提取所有主要人物的姓名、身份、性格特点、关键剧情关联\n3. 剧情信息：提取核心剧情脉络、关键事件、转折点、冲突点\n4. 大纲信息：整理小说整体故事框架、核心主题、故事背景、结局走向\n\n请严格按照指定的JSON结构输出，确保信息准确完整，未明确提及的信息请填空字符串。"
+  },
+  "createdAt": 1784438982159,
+  "updatedAt": 1784438982159,
+  "createdBy": 7664104674080902346
+}

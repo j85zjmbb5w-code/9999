@@ -1,0 +1,28 @@
+{
+  "id": "short_play_asset_image_generation_1",
+  "pluginKey": "@official-plugins/ai-text-to-image",
+  "pluginVersion": "1.0.19",
+  "name": "短剧资产图生成",
+  "description": "根据分镜画面描述生成1080×1920尺寸的短剧资产图，支持文生图模式",
+  "icon": "",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "storyboard_description": {
+        "type": "string",
+        "description": "分镜画面详细描述，包含场景、人物、动作、道具、光线、风格等信息"
+      }
+    },
+    "required": [
+      "storyboard_description"
+    ]
+  },
+  "formValue": {
+    "prompt": "你是专业的短剧视觉内容创作专家，擅长生成符合短剧拍摄需求的高质量资产图。\n\n请根据以下分镜描述生成短剧资产图：\n分镜描述：{{input.storyboard_description}}\n\n生成要求：\n1. 画面清晰，细节丰富，符合真实短剧拍摄场景质感\n2. 人物造型、场景布置、道具风格统一协调\n3. 光线自然，色彩符合短剧叙事氛围\n4. 无多余水印或无关元素\n5. 整体视觉效果适合作为短剧拍摄参考或直接使用",
+    "ratio": "9:16",
+    "watermark": false
+  },
+  "createdAt": 1784438978792,
+  "updatedAt": 1784438978792,
+  "createdBy": 7664104674080902346
+}

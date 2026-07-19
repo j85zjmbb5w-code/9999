@@ -1,0 +1,30 @@
+{
+  "id": "novel_file_parser_1",
+  "pluginKey": "@official-plugins/ai-doc-parser",
+  "pluginVersion": "1.0.16",
+  "name": "小说文件解析器",
+  "description": "解析用户上传的TXT/Word格式小说文件，提取文本内容转换为纯文本Markdown格式，作为小说解析模块的输入源。",
+  "icon": "",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "novel_file": {
+        "description": "上传的小说文件，支持TXT、DOC、DOCX格式",
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "format": "plugin-file-url"
+      }
+    },
+    "required": [
+      "novel_file"
+    ]
+  },
+  "formValue": {
+    "fileUrl": "{{input.novel_file}}"
+  },
+  "createdAt": 1784438975883,
+  "updatedAt": 1784438975883,
+  "createdBy": 7664104674080902346
+}
